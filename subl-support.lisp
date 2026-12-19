@@ -224,10 +224,22 @@
            `((declare (ignore ,@params))))
        ,@body)))
 
-(declaim (inline check-type))
-(defun check-type (obj type-symbol)
-  "This is configured to be ignored in the LarKC version."
-  (declare (ignorable obj type-symbol)))
+(defmacro check-type (obj type)
+  "SubL check-type: TYPE is a type specifier, not evaluated.  It was
+configured to be ignored in the LarKC version, but as a function it
+evaluated TYPE as a variable (e.g. LIST unbound at load time)."
+  (let ((obj-var (gensym "OBJ")))
+    (if (and (consp type) (eq (first type) 'function))
+        `(let ((,obj-var ,obj))
+           (unless (funcall ,type ,obj-var)
+             (error "Got invalid type for object: ~s. Wanted type: ~a Actual type: ~s"
+                    ,obj-var ',type (type-of ,obj-var)))
+           ,obj-var)
+        `(let ((,obj-var ,obj))
+           (unless (typep ,obj-var ',type)
+             (error "Got invalid type for object: ~s. Wanted type: ~a Actual type: ~s"
+                    ,obj-var ',type (type-of ,obj-var)))
+           ,obj-var))))
 
 (defun enforce-type (obj predicate)
   "The predicate is a symbol which names a unary function, as well as can be printed."
@@ -405,7 +417,8 @@ either a function object or a symbol naming a bound function."
 
 (declaim (inline get-process-id))
 (defun get-process-id ()
-  (sb-posix:getpid))
+  #+sbcl (sb-posix:getpid)
+  #-sbcl 0)
 
 (defun gethash-and-remove (key hashtable &optional default)
   (multiple-value-bind (val found?) (gethash key hashtable)

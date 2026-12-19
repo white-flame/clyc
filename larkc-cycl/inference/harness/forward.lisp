@@ -241,7 +241,7 @@ and a rule-assertion? as its arg2 (the forward rule being used).")
                                             (variable-map (hl-assertion-spec-variable-map hl-assertion-spec-var)))
                                        (declare (ignore cnf mt direction variable-map))
                                        (if (tree-find-if #'invalid-assertion? argument-spec)
-                                           (warn "invalid hl-assertible ~s encountered during forward inference")
+                                           (warn "invalid hl-assertible ~s encountered during forward inference" hl-assertible)
                                            (let ((*within-forward-inference?* nil))
                                              (let ((var (hl-add-assertible hl-assertible)))
                                                (when var
