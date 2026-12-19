@@ -42,7 +42,8 @@ and permission notice:
   :licence "GNU Affero General Public License, version 3"
   :description "Port of Cyc to Common Lisp"
 
-  :depends-on ("alexandria"
+  :depends-on (#+sbcl (:require "sb-posix")
+               "alexandria"
                "bordeaux-threads"
                "flexi-streams"
                "named-readtables"

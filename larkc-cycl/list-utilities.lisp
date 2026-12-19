@@ -473,7 +473,7 @@ and permission notice:
     (append set1 (nreverse tail))))
 
 (declaim (inline ordered-set-difference))
-(defun ordered-set-difference (list1 list2 &optional (test #'eql) (key #'identity))
+(defun ordered-set-difference (list1 list2 &key (test #'eql) (key #'identity))
   "[Cyc] Like SET-DIFFERENCE except the order of returned items is the same order as in LIST1."
   (let ((result nil))
     (dolist (element list1)

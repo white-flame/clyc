@@ -115,6 +115,17 @@ NOTE: Returns true iff OBJECT actually is an HLMT."
   (or (valid-fort? object)
       (mt-union-naut-p object)))
 
+(defun hlmt-p-time (object)
+  "[Cyc] HLMT-P with temporal dimensions supported: a fort or MtUnionFn
+naut (as in HLMT-P-NO-TIME), or a naut whose functor carves out a slice
+of MT space (MtSpace, MtDim, MtTimeDimFn, MtTimeWithGranularityDimFn),
+or an AnytimeDuringPSCFn naut."
+  (or (hlmt-p-no-time object)
+      (and (possibly-naut-p object)
+           (let ((functor (naut-functor object)))
+             (or (member functor *context-space-functions*)
+                 (eq functor *anytime-during-psc-fn*))))))
+
 (defun possibly-hlmt-naut-p (object)
   (when (possibly-naut-p object)
     (let ((functor (naut-functor object)))
